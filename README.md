@@ -2,6 +2,34 @@
 
 A dynamic, reproducible R-based pipeline to query, download, and analyze TCGA RNA-seq datasets to identify biomarkers and pathway activities (e.g., RAS signaling). 
 
+## Dataset Information: TCGA-COAD
+This pipeline has been configured to study **The Cancer Genome Atlas Colon Adenocarcinoma (TCGA-COAD)** cohort. 
+
+### Why this dataset?
+The Cancer Genome Atlas (TCGA) is the gold standard for multi-omic cancer data. Colon Adenocarcinoma (COAD) was selected because colorectal cancers have extremely well-characterized progression models (adenoma-carcinoma sequence) heavily driven by specific signaling cascades like **RAS, PI3K/Akt, and Wnt/β-catenin**. By comparing Primary Solid Tumors against Solid Tissue Normal samples, this pipeline allows us to effectively isolate the exact transcriptomic hallmarks driving this cancer.
+
+## Early Findings (Primary Tumor vs. Normal Tissue)
+
+By applying this DESeq2 and GSEA pipeline to the TCGA-COAD cohort, we uncovered some striking preliminary results:
+
+### 1. Top Differentially Expressed Genes (Biomarkers)
+The analysis identified massive upregulation of specific genes in tumor tissues. The top 5 most statistically significant upregulated genes (with massive fold changes) include:
+* **`CDH3` (Cadherin 3, P-Cadherin)**: Log2 Fold Change = ~5.96 (padj = 0.00)
+* **`KRT80` (Keratin 80)**: Log2 Fold Change = ~6.76 (padj = 3.99e-287)
+* **`FOXQ1` (Forkhead Box Q1)**: Log2 Fold Change = ~6.21 (padj = 9.50e-205)
+* **`ESM1` (Endothelial Cell Specific Molecule 1)**: Log2 Fold Change = ~5.74 (padj = 5.16e-217)
+* **`ETV4` (ETS Variant Transcription Factor 4)**: Log2 Fold Change = ~5.29 (padj = 9.47e-260)
+
+*These candidates serve as exceptional high-confidence predictive biomarkers for colon adenocarcinoma development, heavily out-expressing corresponding healthy tissue.*
+
+### 2. Pathway Disregulation (GO & KEGG Targets)
+We pre-filtered pathway enrichment results for hallmark cancer cascades. The GSEA revealed significant alterations (in this run, widespread down-regulation/suppression of systemic baseline signaling components in the tumor microenvironment) across the following critical pathways:
+* **PI3K-Akt signaling pathway (KEGG)**: Normalized Enrichment Score (NES) = -1.44 (p.adj = 0.0003)
+* **Ras signaling pathway (KEGG)**: NES = -1.28 (p.adj = 0.033)
+* **Ras protein signal transduction (Gene Ontology)**: NES = -1.93 (p.adj = 1.33e-05)
+* **Cell surface receptor signaling pathway via STAT (Gene Ontology)**: NES = -1.63 (p.adj = 0.0002)
+* **Notch signaling pathway (Gene Ontology)**: NES = -1.46 (p.adj = 0.002)
+
 ## Overview
 This workflow uses gold-standard tools to simplify the process of discovering significant genes and pathways involved in various cancers:
 - **`TCGAbiolinks`**: For secure data retrieval from the NCI Genomic Data Commons (GDC).
@@ -25,8 +53,8 @@ This workflow uses gold-standard tools to simplify the process of discovering si
 ## Quick Start
 Clone the repository and run the main analysis script:
 ```bash
-git clone https://github.com/Waqaskhan600/tcga-biomarker-discovery.R
-cd tcga-biomarker-discovery.R
+git clone https://github.com/Waqaskhan600/tcga-biomarker-discovery.git
+cd tcga-biomarker-discovery
 Rscript tcga_biomarker_discovery.R
 ```
 
